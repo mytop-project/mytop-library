@@ -14,3 +14,20 @@ builds the programs that pin it against each change; it publishes no releases or
   The programs also target mobile Linux.
 - **Replace in place:** code moves here in the change that deletes the copy it replaces in a program.
 - Licence: GPL-3.0 (see `LICENSE`).
+
+| Module | Holds |
+|---|---|
+| [`:systems`](systems) | `SystemID` and its ES-DE mapping, `MagicNumber`, and the ScreenScraper and TheGamesDB system-id tables. Plain JVM |
+| [`:language`](language) | `GameLanguage`. Plain JVM |
+
+The record model, store-id grammar and merge rules are still in droidtop's `:library-core` (the library-split session's
+audit lists them); they move here next.
+
+## Build and test
+
+```bash
+./gradlew test apiCheck
+scripts/check-api-compat.sh
+```
+
+Public API compatibility works as in mytop-input: `<module>/api/<module>.api` is checked in, `./gradlew apiDump` rewrites it.

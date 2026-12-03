@@ -1,0 +1,54 @@
+public final class dev/droidtop/library/romdetect/MagicNumber {
+	public fun <init> (I[BLdev/droidtop/library/romdetect/SystemID;)V
+	public final fun getNumbers ()[B
+	public final fun getOffset ()I
+	public final fun getSystemID ()Ldev/droidtop/library/romdetect/SystemID;
+}
+
+public final class dev/droidtop/library/romdetect/SystemID : java/lang/Enum {
+	public static final field ATARI2600 Ldev/droidtop/library/romdetect/SystemID;
+	public static final field ATARI7800 Ldev/droidtop/library/romdetect/SystemID;
+	public static final field DOS Ldev/droidtop/library/romdetect/SystemID;
+	public static final field FBNEO Ldev/droidtop/library/romdetect/SystemID;
+	public static final field GB Ldev/droidtop/library/romdetect/SystemID;
+	public static final field GBA Ldev/droidtop/library/romdetect/SystemID;
+	public static final field GBC Ldev/droidtop/library/romdetect/SystemID;
+	public static final field GENESIS Ldev/droidtop/library/romdetect/SystemID;
+	public static final field GG Ldev/droidtop/library/romdetect/SystemID;
+	public static final field LYNX Ldev/droidtop/library/romdetect/SystemID;
+	public static final field MAME2003PLUS Ldev/droidtop/library/romdetect/SystemID;
+	public static final field N64 Ldev/droidtop/library/romdetect/SystemID;
+	public static final field NDS Ldev/droidtop/library/romdetect/SystemID;
+	public static final field NES Ldev/droidtop/library/romdetect/SystemID;
+	public static final field NGC Ldev/droidtop/library/romdetect/SystemID;
+	public static final field NGP Ldev/droidtop/library/romdetect/SystemID;
+	public static final field NINTENDO_3DS Ldev/droidtop/library/romdetect/SystemID;
+	public static final field PC_ENGINE Ldev/droidtop/library/romdetect/SystemID;
+	public static final field PS2 Ldev/droidtop/library/romdetect/SystemID;
+	public static final field PSP Ldev/droidtop/library/romdetect/SystemID;
+	public static final field PSX Ldev/droidtop/library/romdetect/SystemID;
+	public static final field SEGACD Ldev/droidtop/library/romdetect/SystemID;
+	public static final field SMS Ldev/droidtop/library/romdetect/SystemID;
+	public static final field SNES Ldev/droidtop/library/romdetect/SystemID;
+	public static final field WS Ldev/droidtop/library/romdetect/SystemID;
+	public static final field WSC Ldev/droidtop/library/romdetect/SystemID;
+	public final fun getDbname ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/droidtop/library/romdetect/SystemID;
+	public static fun values ()[Ldev/droidtop/library/romdetect/SystemID;
+}
+
+public final class dev/droidtop/library/romdetect/SystemIDKt {
+	public static final fun toConsoleSystemId (Ldev/droidtop/library/romdetect/SystemID;)Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/scraper/ScreenScraperSystemIds {
+	public static final field INSTANCE Ldev/droidtop/library/scraper/ScreenScraperSystemIds;
+	public final fun forSystemId (Ljava/lang/String;)Ljava/lang/Integer;
+}
+
+public final class dev/droidtop/library/scraper/TheGamesDbSystemIds {
+	public static final field INSTANCE Ldev/droidtop/library/scraper/TheGamesDbSystemIds;
+	public final fun forSystemId (Ljava/lang/String;)Ljava/lang/String;
+}
+

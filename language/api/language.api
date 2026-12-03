@@ -1,0 +1,46 @@
+public final class dev/droidtop/library/GameLanguage : java/lang/Enum {
+	public static final field ARABIC Ldev/droidtop/library/GameLanguage;
+	public static final field BRAZILIAN Ldev/droidtop/library/GameLanguage;
+	public static final field BULGARIAN Ldev/droidtop/library/GameLanguage;
+	public static final field CZECH Ldev/droidtop/library/GameLanguage;
+	public static final field Companion Ldev/droidtop/library/GameLanguage$Companion;
+	public static final field DANISH Ldev/droidtop/library/GameLanguage;
+	public static final field DUTCH Ldev/droidtop/library/GameLanguage;
+	public static final field ENGLISH Ldev/droidtop/library/GameLanguage;
+	public static final field FINNISH Ldev/droidtop/library/GameLanguage;
+	public static final field FRENCH Ldev/droidtop/library/GameLanguage;
+	public static final field GERMAN Ldev/droidtop/library/GameLanguage;
+	public static final field GREEK Ldev/droidtop/library/GameLanguage;
+	public static final field HUNGARIAN Ldev/droidtop/library/GameLanguage;
+	public static final field INDONESIAN Ldev/droidtop/library/GameLanguage;
+	public static final field ITALIAN Ldev/droidtop/library/GameLanguage;
+	public static final field JAPANESE Ldev/droidtop/library/GameLanguage;
+	public static final field KOREAN Ldev/droidtop/library/GameLanguage;
+	public static final field LATAM Ldev/droidtop/library/GameLanguage;
+	public static final field NORWEGIAN Ldev/droidtop/library/GameLanguage;
+	public static final field POLISH Ldev/droidtop/library/GameLanguage;
+	public static final field PORTUGUESE Ldev/droidtop/library/GameLanguage;
+	public static final field ROMANIAN Ldev/droidtop/library/GameLanguage;
+	public static final field RUSSIAN Ldev/droidtop/library/GameLanguage;
+	public static final field SIMPLIFIED_CHINESE Ldev/droidtop/library/GameLanguage;
+	public static final field SPANISH Ldev/droidtop/library/GameLanguage;
+	public static final field SWEDISH Ldev/droidtop/library/GameLanguage;
+	public static final field THAI Ldev/droidtop/library/GameLanguage;
+	public static final field TRADITIONAL_CHINESE Ldev/droidtop/library/GameLanguage;
+	public static final field TURKISH Ldev/droidtop/library/GameLanguage;
+	public static final field UKRAINIAN Ldev/droidtop/library/GameLanguage;
+	public static final field VIETNAMESE Ldev/droidtop/library/GameLanguage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getEnvironment ()Ljava/util/Map;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getLocale ()Ljava/lang/String;
+	public final fun getSteam ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/droidtop/library/GameLanguage;
+	public static fun values ()[Ldev/droidtop/library/GameLanguage;
+}
+
+public final class dev/droidtop/library/GameLanguage$Companion {
+	public final fun bySteam (Ljava/lang/String;)Ldev/droidtop/library/GameLanguage;
+	public final fun of (Ljava/util/Locale;)Ldev/droidtop/library/GameLanguage;
+}
+

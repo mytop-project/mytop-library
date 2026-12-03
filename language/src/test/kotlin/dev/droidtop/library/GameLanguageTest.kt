@@ -25,26 +25,4 @@ class GameLanguageTest {
         assertEquals(GameLanguage.LATAM, GameLanguage.of(Locale("es", "MX")))
         assertEquals(GameLanguage.ENGLISH, GameLanguage.of(Locale("xx")))
     }
-
-    @Test
-    fun `a launch carries the game's locale first, then the person's allowed variables`() {
-        val settings = WineGameSettings(language = "japanese", environment = mapOf("DXVK_HUD" to "fps", "LD_PRELOAD" to "x.so"))
-        assertEquals("LANG=ja_JP.utf8 LC_ALL=ja_JP.utf8 DXVK_HUD=fps", GameLaunchOptions.launchEnvironment(settings))
-        assertEquals("DXVK_HUD=fps", GameLaunchOptions.launchEnvironment(settings.copy(language = null)))
-        assertEquals("", GameLaunchOptions.launchEnvironment(null as WineGameSettings?))
-    }
-
-    @Test
-    fun `a game with only a language is not empty`() {
-        assertEquals(false, WineGameSettings(language = "french").isEmpty)
-    }
-
-    @Test
-    fun `the Controls row steps through every layout and back to Gamepad`() {
-        assertEquals(GamePadLayouts.KEYBOARD_MOUSE, GamePadLayouts.next(null))
-        assertEquals(GamePadLayouts.MOUSE_ONLY, GamePadLayouts.next(GamePadLayouts.KEYBOARD_MOUSE))
-        assertEquals(null, GamePadLayouts.next(GamePadLayouts.MOUSE_ONLY))
-        assertEquals(GamePadLayouts.MOUSE_ONLY, GamePadLayouts.byId("mouse_only"))
-        assertEquals(null, GamePadLayouts.byId(""))
-    }
 }

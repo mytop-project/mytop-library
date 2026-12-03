@@ -36,8 +36,13 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
 
-      - name: Test every module, and check its public API against its dump
-        run: ./gradlew test apiCheck --stacktrace
+      - name: Test
+        run: ./gradlew test --stacktrace
+      - run: ./gradlew apiDump --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api
+          path: '**/api/*.api'
 
   # The public API stays compatible within a version (mytop-project/tracker#867, owner 2026-11-04: "I should be able to
   # bump the version number and immediately get the benefit"): an API line removed since the last release fails

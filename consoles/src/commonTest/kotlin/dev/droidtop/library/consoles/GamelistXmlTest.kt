@@ -2,6 +2,7 @@ package dev.droidtop.library.consoles
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 /** Moved from droidtop's library-core GamelistXmlTest, reading through this library's own XML reader. */
 class GamelistXmlTest {
@@ -75,5 +76,12 @@ class GamelistXmlTest {
     fun characterReferencesAndUnknownEntitiesAreReadAsWritten() {
         val xml = "<gameList><game><path>a.zip</path><name>Pok&#233;mon &#x2605; &nbsp;</name></game></gameList>"
         assertEquals("Pok\u00e9mon \u2605 &nbsp;", GamelistXml.parseText(xml).single().name)
+    }
+
+    @Test
+    fun aDocumentWhoseTagsDoNotNestIsRefused() {
+        assertFailsWith<IllegalArgumentException> { GamelistXml.parseText("<gameList><game><path>a.chd</path></game><game></gameList>") }
+        assertFailsWith<IllegalArgumentException> { GamelistXml.parseText("<gameList><game><path>a.chd</path></game>") }
+        assertFailsWith<IllegalArgumentException> { GamelistXml.parseText("<gameList><game") }
     }
 }

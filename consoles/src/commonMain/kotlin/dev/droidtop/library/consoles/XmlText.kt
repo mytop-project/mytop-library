@@ -4,12 +4,15 @@ package dev.droidtop.library.consoles
  * A small XML reader over a whole document's text, reporting [GamelistXml.Events]: start and end tags (an empty
  * element `<a/>` as both), and text with the five named entities, numeric character references and CDATA resolved,
  * adjacent pieces merged into one event as an XML pull parser's `next()` does. The prolog, comments, processing
- * instructions and a DOCTYPE are skipped; attributes are read past and not reported. It does not validate: it is
- * for gamelist.xml and documents like it, on platforms with no XML parser of their own.
+ * instructions and a DOCTYPE are skipped; attributes are read past and not reported. It checks that tags nest and
+ * close (an end tag that is not the open element's, or an element left open at the end, throws
+ * [IllegalArgumentException], as a pull parser refuses such a document) and validates nothing else: it is for
+ * gamelist.xml and documents like it, on platforms with no XML parser of their own.
  */
 internal class XmlText(private val xml: String) : GamelistXml.Events {
     private var pos = 0
     private var pendingEnd: String? = null
+    private val open = ArrayDeque<String>()
 
     override var eventType: Int = GamelistXml.START_DOCUMENT
         private set
@@ -45,8 +48,14 @@ internal class XmlText(private val xml: String) : GamelistXml.Events {
                         xml.startsWith("<!", pos) -> pos = skipDeclaration(pos + 2)
                         xml.startsWith("</", pos) -> {
                             val close = xml.indexOf('>', pos).let { if (it < 0) xml.length else it }
-                            name = xml.substring(pos + 2, close).trim()
-                            pos = minOf(xml.length, close + 1)
+                            val endName = xml.substring(pos + 2, close).trim()
+                            require(close < xml.length) { "Unterminated end tag </$endName" }
+                            val expected = open.removeLastOrNull()
+                            require(endName == expected) {
+                                if (expected == null) "End tag </$endName> with no open element" else "End tag </$endName> where </$expected> was expected"
+                            }
+                            name = endName
+                            pos = close + 1
                             eventType = GamelistXml.END_TAG
                             return eventType
                         }
@@ -70,6 +79,7 @@ internal class XmlText(private val xml: String) : GamelistXml.Events {
             eventType = GamelistXml.TEXT
             return eventType
         }
+        open.lastOrNull()?.let { throw IllegalArgumentException("Element <$it> is not closed") }
         eventType = GamelistXml.END_DOCUMENT
         return eventType
     }
@@ -91,10 +101,11 @@ internal class XmlText(private val xml: String) : GamelistXml.Events {
             }
             i++
         }
-        val selfClosing = i > 0 && i <= xml.length && xml[i - 1] == '/'
-        pos = minOf(xml.length, i + 1)
+        require(i < xml.length) { "Unterminated tag <$tagName" }
+        val selfClosing = xml[i - 1] == '/'
+        pos = i + 1
         name = tagName
-        if (selfClosing) pendingEnd = tagName
+        if (selfClosing) pendingEnd = tagName else open.addLast(tagName)
         eventType = GamelistXml.START_TAG
         return eventType
     }

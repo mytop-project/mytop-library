@@ -36,8 +36,10 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
 
+      # check runs every module's tests (the JVM modules' test, :consoles' JVM and linuxX64 tests) and apiCheck; the
+      # other native targets of :consoles are compiled so a desktop program can build them.
       - name: Test every module, and check its public API against its dump
-        run: ./gradlew test apiCheck --stacktrace
+        run: ./gradlew check :consoles:compileKotlinLinuxArm64 :consoles:compileKotlinMingwX64 --stacktrace
 
   # The public API stays compatible within a version (mytop-project/tracker#867, owner 2026-11-04: "I should be able to
   # bump the version number and immediately get the benefit"): an API line removed since the last release fails

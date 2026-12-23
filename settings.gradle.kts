@@ -17,3 +17,6 @@ dependencyResolutionManagement {
 include(":systems")
 // A game's language and its region/locale matching (plain JVM).
 include(":language")
+// Retro systems: platform and BIOS databases, BIOS check, system-folder walk, emulator choice, gamelist.xml
+// (common Kotlin: JVM and Kotlin/Native).
+include(":consoles")

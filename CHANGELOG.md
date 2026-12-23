@@ -3,6 +3,16 @@
 All notable changes to mytop-library. Versions follow [Semantic Versioning](https://semver.org/)
 (in 0.x, only a new minor version may break the API; CI enforces it).
 
+## [Unreleased]
+
+### Added
+- `:consoles` (mytop-project/tracker#1002, Design B step B1): the pure retro-systems logic of droidtop's
+  `:library-core` `consoles/` and `imports/GamelistXmlReader`, as common Kotlin for the JVM and Kotlin/Native:
+  `ConsoleSystemDef`, `PlatformsDatabaseFile`, `BiosDatabaseFile`, `BiosCheck`, `Md5`, `SystemFolderWalk` with
+  `SystemFolderRules`, `EmulatorPrecedence` with `EmulatorKey`, `EmulatorPick` and `EmulatorSource`, `BuiltInPlatforms`,
+  `ElfCheck`, `GamelistXml` (with its own small XML reader) and `ConsoleFiles` (`JavaFileConsoleFiles` on the JVM).
+  Tests moved with them.
+
 ## [0.1.0]
 
 ### Added

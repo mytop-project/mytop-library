@@ -19,6 +19,7 @@ builds the programs that pin it against each change; it publishes no releases or
 |---|---|
 | [`:systems`](systems) | `SystemID` and its ES-DE mapping, `MagicNumber`, and the ScreenScraper and TheGamesDB system-id tables. Plain JVM |
 | [`:language`](language) | `GameLanguage`. Plain JVM |
+| [`:consoles`](consoles) | Retro systems: `ConsoleSystemDef`, the platforms and BIOS database formats (`PlatformsDatabaseFile`, `BiosDatabaseFile`), the BIOS check (`BiosCheck`, `Md5`), the system-folder walk (`SystemFolderWalk`), the emulator precedence rule (`EmulatorPrecedence`), built-in platform seeding (`BuiltInPlatforms`), the core-file check (`ElfCheck`) and the gamelist.xml reader (`GamelistXml`). File access is the program's, through `ConsoleFiles` (`JavaFileConsoleFiles` on the JVM). Common Kotlin: JVM and Kotlin/Native (linuxX64, linuxArm64, mingwX64) |
 
 The record model, store-id grammar and merge rules are still in droidtop's `:library-core` (the library-split session's
 audit lists them); they move here next.
@@ -26,7 +27,7 @@ audit lists them); they move here next.
 ## Build and test
 
 ```bash
-./gradlew test apiCheck
+./gradlew check
 scripts/check-api-compat.sh
 ```
 

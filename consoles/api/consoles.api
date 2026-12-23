@@ -100,7 +100,6 @@ public final class dev/droidtop/library/consoles/ConsoleSystemDef {
 }
 
 public final class dev/droidtop/library/consoles/ConsoleSystemDefKt {
-
 	public static final fun canResolveFromFolder (Ldev/droidtop/library/consoles/ConsoleSystemDef;)Z
 }
 

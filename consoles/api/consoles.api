@@ -1,0 +1,261 @@
+public final class dev/droidtop/library/consoles/BiosCheck {
+	public static final field INSTANCE Ldev/droidtop/library/consoles/BiosCheck;
+	public final fun check (Ldev/droidtop/library/consoles/ConsoleFiles;Ljava/lang/String;Ldev/droidtop/library/consoles/SystemBiosSpec;)Ljava/util/List;
+	public final fun md5Of (Ldev/droidtop/library/consoles/ConsoleFiles;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/BiosDatabaseFile {
+	public static final field INSTANCE Ldev/droidtop/library/consoles/BiosDatabaseFile;
+	public final fun fileNames (Ljava/util/Map;)Ljava/util/Set;
+	public final fun parse (Ljava/lang/String;)Ljava/util/Map;
+	public final fun validate (Ljava/lang/String;)I
+}
+
+public final class dev/droidtop/library/consoles/BiosFileSpec {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Ldev/droidtop/library/consoles/BiosFileSpec;
+	public static synthetic fun copy$default (Ldev/droidtop/library/consoles/BiosFileSpec;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/droidtop/library/consoles/BiosFileSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFile ()Ljava/lang/String;
+	public final fun getMd5 ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/BiosFileStatus {
+	public fun <init> (Ldev/droidtop/library/consoles/BiosFileSpec;ZLjava/lang/Boolean;)V
+	public final fun component1 ()Ldev/droidtop/library/consoles/BiosFileSpec;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun copy (Ldev/droidtop/library/consoles/BiosFileSpec;ZLjava/lang/Boolean;)Ldev/droidtop/library/consoles/BiosFileStatus;
+	public static synthetic fun copy$default (Ldev/droidtop/library/consoles/BiosFileStatus;Ldev/droidtop/library/consoles/BiosFileSpec;ZLjava/lang/Boolean;ILjava/lang/Object;)Ldev/droidtop/library/consoles/BiosFileStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMd5Ok ()Ljava/lang/Boolean;
+	public final fun getPresent ()Z
+	public final fun getSpec ()Ldev/droidtop/library/consoles/BiosFileSpec;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/BuiltInPlatforms {
+	public static final field INSTANCE Ldev/droidtop/library/consoles/BuiltInPlatforms;
+	public final fun seed (Ljava/util/List;Ljava/util/Set;Ljava/util/Set;)Ldev/droidtop/library/consoles/BuiltInPlatforms$Seed;
+}
+
+public final class dev/droidtop/library/consoles/BuiltInPlatforms$Seed {
+	public fun <init> (Ljava/util/List;Ljava/util/Set;)V
+	public final fun getInsert ()Ljava/util/List;
+	public final fun getOffered ()Ljava/util/Set;
+}
+
+public final class dev/droidtop/library/consoles/ConsoleFileEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Z)Ldev/droidtop/library/consoles/ConsoleFileEntry;
+	public static synthetic fun copy$default (Ldev/droidtop/library/consoles/ConsoleFileEntry;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Ldev/droidtop/library/consoles/ConsoleFileEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isDirectory ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/droidtop/library/consoles/ConsoleFiles {
+	public abstract fun isDirectory (Ljava/lang/String;)Z
+	public abstract fun isFile (Ljava/lang/String;)Z
+	public abstract fun list (Ljava/lang/String;)Ljava/util/List;
+	public abstract fun read (Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+	public abstract fun readText (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/ConsolePaths {
+	public static final field INSTANCE Ldev/droidtop/library/consoles/ConsolePaths;
+	public final fun isAbsolute (Ljava/lang/String;)Z
+	public final fun join (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/ConsoleSystemDef {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)Ldev/droidtop/library/consoles/ConsoleSystemDef;
+	public static synthetic fun copy$default (Ldev/droidtop/library/consoles/ConsoleSystemDef;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/droidtop/library/consoles/ConsoleSystemDef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getExtensions ()Ljava/util/Set;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getOwnedBy ()Ljava/lang/String;
+	public final fun getRetroArchCore ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/ConsoleSystemDefKt {
+
+	public static final fun canResolveFromFolder (Ldev/droidtop/library/consoles/ConsoleSystemDef;)Z
+}
+
+public final class dev/droidtop/library/consoles/ElfCheck {
+	public static final field INSTANCE Ldev/droidtop/library/consoles/ElfCheck;
+	public final fun whole ([BJ)Z
+}
+
+public abstract interface class dev/droidtop/library/consoles/EmulatorKey {
+	public abstract fun app (Ljava/lang/Object;)Ljava/lang/String;
+	public abstract fun id (Ljava/lang/Object;)Ljava/lang/String;
+	public abstract fun name (Ljava/lang/Object;)Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/EmulatorPick {
+	public fun <init> (Ljava/lang/Object;Ldev/droidtop/library/consoles/EmulatorSource;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Ldev/droidtop/library/consoles/EmulatorSource;
+	public final fun copy (Ljava/lang/Object;Ldev/droidtop/library/consoles/EmulatorSource;)Ldev/droidtop/library/consoles/EmulatorPick;
+	public static synthetic fun copy$default (Ldev/droidtop/library/consoles/EmulatorPick;Ljava/lang/Object;Ldev/droidtop/library/consoles/EmulatorSource;ILjava/lang/Object;)Ldev/droidtop/library/consoles/EmulatorPick;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCandidate ()Ljava/lang/Object;
+	public final fun getSource ()Ldev/droidtop/library/consoles/EmulatorSource;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/EmulatorPrecedence {
+	public static final field INSTANCE Ldev/droidtop/library/consoles/EmulatorPrecedence;
+	public final fun matchGameChoice (Ljava/util/List;Ldev/droidtop/library/consoles/EmulatorKey;Ljava/lang/String;)Ljava/lang/Object;
+	public final fun resolve (Ljava/util/List;Ldev/droidtop/library/consoles/EmulatorKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ldev/droidtop/library/consoles/EmulatorPick;
+	public final fun resolveWithoutGame (Ljava/util/List;Ldev/droidtop/library/consoles/EmulatorKey;Ljava/lang/String;Ljava/lang/String;)Ldev/droidtop/library/consoles/EmulatorPick;
+}
+
+public final class dev/droidtop/library/consoles/EmulatorSource : java/lang/Enum {
+	public static final field AUTOMATIC Ldev/droidtop/library/consoles/EmulatorSource;
+	public static final field GAME Ldev/droidtop/library/consoles/EmulatorSource;
+	public static final field GLOBAL Ldev/droidtop/library/consoles/EmulatorSource;
+	public static final field SYSTEM Ldev/droidtop/library/consoles/EmulatorSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabel ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/droidtop/library/consoles/EmulatorSource;
+	public static fun values ()[Ldev/droidtop/library/consoles/EmulatorSource;
+}
+
+public final class dev/droidtop/library/consoles/GamelistXml {
+	public static final field END_DOCUMENT I
+	public static final field END_TAG I
+	public static final field FILE_NAME Ljava/lang/String;
+	public static final field INSTANCE Ldev/droidtop/library/consoles/GamelistXml;
+	public static final field START_DOCUMENT I
+	public static final field START_TAG I
+	public static final field TEXT I
+	public final fun parseText (Ljava/lang/String;)Ljava/util/List;
+	public final fun read (Ldev/droidtop/library/consoles/GamelistXml$Events;)Ljava/util/List;
+	public final fun resolvePath (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/GamelistXml$Entry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component11 ()Z
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/Float;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;)Ldev/droidtop/library/consoles/GamelistXml$Entry;
+	public static synthetic fun copy$default (Ldev/droidtop/library/consoles/GamelistXml$Entry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/droidtop/library/consoles/GamelistXml$Entry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompleted ()Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDeveloper ()Ljava/lang/String;
+	public final fun getFavorite ()Z
+	public final fun getGenre ()Ljava/lang/String;
+	public final fun getImagePath ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getPlayers ()Ljava/lang/String;
+	public final fun getPublisher ()Ljava/lang/String;
+	public final fun getRating ()Ljava/lang/Float;
+	public final fun getReleaseDate ()Ljava/lang/String;
+	public final fun getVideoPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/droidtop/library/consoles/GamelistXml$Events {
+	public abstract fun getEventType ()I
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun getText ()Ljava/lang/String;
+	public abstract fun next ()I
+}
+
+public final class dev/droidtop/library/consoles/JavaFileConsoleFiles : dev/droidtop/library/consoles/ConsoleFiles {
+	public static final field INSTANCE Ldev/droidtop/library/consoles/JavaFileConsoleFiles;
+	public fun isDirectory (Ljava/lang/String;)Z
+	public fun isFile (Ljava/lang/String;)Z
+	public fun list (Ljava/lang/String;)Ljava/util/List;
+	public fun read (Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+	public fun readText (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class dev/droidtop/library/consoles/Md5 {
+	public static final field HEX Ljava/lang/String;
+	public fun <init> ()V
+	public final fun digest ()[B
+	public final fun hex ()Ljava/lang/String;
+	public final fun update ([BII)V
+	public static synthetic fun update$default (Ldev/droidtop/library/consoles/Md5;[BIIILjava/lang/Object;)V
+}
+
+public final class dev/droidtop/library/consoles/PlatformsDatabaseFile {
+	public static final field INSTANCE Ldev/droidtop/library/consoles/PlatformsDatabaseFile;
+	public final fun parse (Ljava/lang/String;)Ljava/util/List;
+	public final fun validate (Ljava/lang/String;)I
+}
+
+public final class dev/droidtop/library/consoles/SystemBiosSpec {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Ldev/droidtop/library/consoles/SystemBiosSpec;
+	public static synthetic fun copy$default (Ldev/droidtop/library/consoles/SystemBiosSpec;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ldev/droidtop/library/consoles/SystemBiosSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFiles ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSystemId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class dev/droidtop/library/consoles/SystemFolderRules {
+	public abstract fun assigned ()Ljava/util/Map;
+	public abstract fun skipReason (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun systemFor (Ljava/lang/String;Ljava/lang/String;)Ldev/droidtop/library/consoles/ConsoleSystemDef;
+}
+
+public final class dev/droidtop/library/consoles/SystemFolderWalk {
+	public static final field INSTANCE Ldev/droidtop/library/consoles/SystemFolderWalk;
+	public static final field MAX_DEPTH I
+	public final fun systemFolderFor (Ldev/droidtop/library/consoles/ConsoleFiles;Ljava/util/List;Ljava/lang/String;Ljava/util/Map;Ldev/droidtop/library/consoles/SystemFolderRules;)Lkotlin/Triple;
+	public final fun under (Ldev/droidtop/library/consoles/ConsoleFiles;Ljava/lang/String;Ljava/util/Map;Ldev/droidtop/library/consoles/SystemFolderRules;)Ldev/droidtop/library/consoles/SystemFolderWalk$Result;
+}
+
+public final class dev/droidtop/library/consoles/SystemFolderWalk$Result {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun getFound ()Ljava/util/List;
+	public final fun getSkipped ()Ljava/util/List;
+}
+

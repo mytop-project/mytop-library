@@ -3,7 +3,7 @@
 All notable changes to mytop-library. Versions follow [Semantic Versioning](https://semver.org/)
 (in 0.x, only a new minor version may break the API; CI enforces it).
 
-## [Unreleased]
+## [0.1.1]
 
 ### Added
 - `:consoles` (mytop-project/tracker#1002, Design B step B1): the pure retro-systems logic of droidtop's
@@ -12,6 +12,9 @@ All notable changes to mytop-library. Versions follow [Semantic Versioning](http
   `SystemFolderRules`, `EmulatorPrecedence` with `EmulatorKey`, `EmulatorPick` and `EmulatorSource`, `BuiltInPlatforms`,
   `ElfCheck`, `GamelistXml` (with its own small XML reader) and `ConsoleFiles` (`JavaFileConsoleFiles` on the JVM).
   Tests moved with them.
+
+### Changed
+- Release qualified unstable, testing and stable source from their matching branches; preserve existing version tags.
 
 ## [0.1.0]
 
